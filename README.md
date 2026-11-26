@@ -16,10 +16,6 @@ Svaki članak je jedna Markdown datoteka u `src/content/articles/hr/`. Ime datot
 
 Engleski prijevod ide u `src/content/articles/en/` pod istim imenom datoteke. Ako prijevod ne postoji, na engleskoj verziji stranice prikazuje se hrvatski tekst s napomenom.
 
-## Jezici
-
-Prekidač HR / EN u zaglavlju mijenja jezik cijele stranice, a izbor se pamti u pregledniku. Svi tekstovi sučelja nalaze se u `src/i18n.jsx`.
-
 ```md
 ---
 title: Naslov članka
@@ -36,6 +32,10 @@ Tekst članka u Markdownu…
 
 Pisanje je zaštićeno time što samo autori imaju pristup ovom repozitoriju. Svaka promjena ide kroz Git commit.
 
+## Jezici
+
+Prekidač HR / EN u zaglavlju mijenja jezik cijele stranice, a izbor se pamti u pregledniku. Svi tekstovi sučelja nalaze se u `src/i18n.jsx`.
+
 ## Struktura
 
 ```
@@ -45,5 +45,5 @@ src/
   lib/articles.js     učitavanje i sortiranje članaka
   components/         Layout, ArticleCard
   pages/              Home, Article, About, NotFound
-  styles.css          izgled stranice (svijetla i tamna tema)
+  styles.css          izgled stranice
 ```
