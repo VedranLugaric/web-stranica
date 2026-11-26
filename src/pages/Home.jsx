@@ -1,12 +1,23 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { articles, allTags } from '../lib/articles.js'
+import { getArticles, getTags } from '../lib/articles.js'
+import { ScriptTitle, useLanguage } from '../i18n.jsx'
 import ArticleCard from '../components/ArticleCard.jsx'
 
 export default function Home() {
+  const { lang, t } = useLanguage()
   const [params] = useSearchParams()
-  const activeTag = params.get('oznaka')
   const [query, setQuery] = useState('')
+
+  const articles = getArticles(lang)
+  const tags = getTags(lang)
+  // Oznake su prevedene, pa oznaka s drugog jezika ovdje ne postoji i ne filtrira.
+  const tagParam = params.get('oznaka')
+  const activeTag = tags.includes(tagParam) ? tagParam : null
+
+  useEffect(() => {
+    document.title = t('meta.title')
+  }, [t])
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -19,28 +30,23 @@ export default function Home() {
         a.body.toLowerCase().includes(q)
       )
     })
-  }, [activeTag, query])
+  }, [articles, activeTag, query])
 
   return (
     <>
       <section className="hero dark">
         <div className="wide hero-inner">
-          <p className="eyebrow">Članci i zapisi</p>
+          <p className="eyebrow">{t('home.eyebrow')}</p>
           <h1 className="display">
-            Iskustva iz prve <span className="script">ruke</span>,
-            <br />
-            zapisana <span className="script">bez</span> uljepšavanja.
+            <ScriptTitle parts={t('home.title')} />
           </h1>
-          <p className="lead">
-            Mjesto gdje dijelimo ono što smo naučili, isprobali i proživjeli. Bez
-            reklama i bez buke, samo članci koje vrijedi pročitati.
-          </p>
+          <p className="lead">{t('home.lead')}</p>
           <div className="actions">
             <a href="#clanci" className="btn">
-              Čitaj članke
+              {t('home.read')}
             </a>
             <Link to="/o-nama" className="btn btn-line">
-              O nama
+              {t('home.about')}
             </Link>
           </div>
         </div>
@@ -50,33 +56,33 @@ export default function Home() {
         <div className="wide">
           <div className="section-head">
             <div>
-              <p className="eyebrow">Svi članci</p>
+              <p className="eyebrow">{t('home.listEyebrow')}</p>
               <h2 className="heading">
-                Što smo <span className="script">naučili</span> do sada
+                <ScriptTitle parts={t('home.listTitle')} />
               </h2>
             </div>
             <input
               type="search"
               className="search"
-              placeholder="Pretraži članke"
+              placeholder={t('home.search')}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              aria-label="Pretraži članke"
+              aria-label={t('home.search')}
             />
           </div>
 
-          {allTags.length > 0 && (
+          {tags.length > 0 && (
             <div className="tag-filter">
               <Link to="/#clanci" className={`tag ${!activeTag ? 'active' : ''}`}>
-                Sve
+                {t('home.all')}
               </Link>
-              {allTags.map((t) => (
+              {tags.map((tag) => (
                 <Link
-                  key={t}
-                  to={`/?oznaka=${encodeURIComponent(t)}#clanci`}
-                  className={`tag ${activeTag === t ? 'active' : ''}`}
+                  key={tag}
+                  to={`/?oznaka=${encodeURIComponent(tag)}#clanci`}
+                  className={`tag ${activeTag === tag ? 'active' : ''}`}
                 >
-                  {t}
+                  {tag}
                 </Link>
               ))}
             </div>
@@ -86,7 +92,7 @@ export default function Home() {
             {visible.length > 0 ? (
               visible.map((a, i) => <ArticleCard key={a.slug} article={a} number={i + 1} />)
             ) : (
-              <p className="empty">Nema članaka koji odgovaraju pretrazi.</p>
+              <p className="empty">{t('home.empty')}</p>
             )}
           </div>
         </div>

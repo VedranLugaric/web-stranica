@@ -1,17 +1,20 @@
 import { Link } from 'react-router-dom'
+import { ScriptTitle, useLanguage } from '../i18n.jsx'
 
 export default function NotFound() {
+  const { t } = useLanguage()
+
   return (
     <section className="hero dark hero-short">
       <div className="wide hero-inner">
-        <p className="eyebrow">Greška 404</p>
+        <p className="eyebrow">{t('notFound.eyebrow')}</p>
         <h1 className="display">
-          Ovdje <span className="script">nema</span> ničega.
+          <ScriptTitle parts={t('notFound.title')} />
         </h1>
-        <p className="lead">Članak koji tražiš ne postoji ili je premješten.</p>
+        <p className="lead">{t('notFound.lead')}</p>
         <div className="actions">
           <Link to="/" className="btn">
-            Natrag na članke
+            {t('notFound.back')}
           </Link>
         </div>
       </div>

@@ -1,11 +1,14 @@
-// Učitava sve Markdown članke iz src/content/articles u trenutku builda.
-// Svaki članak je jedna .md datoteka; ime datoteke je ujedno i adresa (slug).
+// Učitava sve Markdown članke u trenutku builda.
+// Struktura: src/content/articles/<jezik>/<slug>.md
+// Isti slug (ime datoteke) u mapama hr/ i en/ znači isti članak na dva jezika.
 
-const files = import.meta.glob('../content/articles/*.md', {
+const files = import.meta.glob('../content/articles/*/*.md', {
   query: '?raw',
   import: 'default',
   eager: true,
 })
+
+const SOURCE_LANG = 'hr'
 
 // Jednostavan parser za frontmatter blok na vrhu datoteke:
 // ---
@@ -42,38 +45,69 @@ function readingTime(body) {
   return Math.max(1, Math.round(words / 200))
 }
 
-export const articles = Object.entries(files)
-  .map(([path, raw]) => {
-    const slug = path.split('/').pop().replace(/\.md$/, '')
-    const { data, body } = parseFrontmatter(raw)
-    return {
-      slug,
-      title: data.title || slug,
-      date: data.date || '',
-      updated: data.updated || '',
-      author: data.author || 'Nepoznat autor',
-      tags: Array.isArray(data.tags) ? data.tags : data.tags ? [data.tags] : [],
-      excerpt: data.excerpt || '',
-      draft: data.draft === 'true',
-      minutes: readingTime(body),
-      body,
-    }
-  })
+// byLang = { hr: { slug: članak }, en: { slug: članak } }
+const byLang = {}
+for (const [path, raw] of Object.entries(files)) {
+  const parts = path.split('/')
+  const lang = parts[parts.length - 2]
+  const slug = parts[parts.length - 1].replace(/\.md$/, '')
+  const { data, body } = parseFrontmatter(raw)
+  const article = {
+    slug,
+    lang,
+    title: data.title || slug,
+    date: data.date || '',
+    updated: data.updated || '',
+    author: data.author || '',
+    tags: Array.isArray(data.tags) ? data.tags : data.tags ? [data.tags] : [],
+    excerpt: data.excerpt || '',
+    draft: data.draft === 'true',
+    minutes: readingTime(body),
+    body,
+  }
   // Skice (draft: true) vide se samo u lokalnom razvoju, ne na objavljenoj stranici.
-  .filter((a) => !a.draft || import.meta.env.DEV)
-  .sort((a, b) => (a.date < b.date ? 1 : -1))
-
-export const allTags = [...new Set(articles.flatMap((a) => a.tags))].sort((a, b) =>
-  a.localeCompare(b, 'hr'),
-)
-
-export function getArticle(slug) {
-  return articles.find((a) => a.slug === slug)
+  if (article.draft && !import.meta.env.DEV) continue
+  ;(byLang[lang] ||= {})[slug] = article
 }
 
-export function formatDate(iso) {
+const allSlugs = [...new Set(Object.values(byLang).flatMap((m) => Object.keys(m)))]
+
+// Članci za odabrani jezik. Ako prijevod ne postoji, uzima se izvorna verzija
+// i označava s fallback: true kako bi stranica mogla to napomenuti.
+const cache = {}
+export function getArticles(lang) {
+  if (cache[lang]) return cache[lang]
+  const list = allSlugs
+    .map((slug) => {
+      const own = byLang[lang]?.[slug]
+      if (own) return { ...own, fallback: false }
+      const source = byLang[SOURCE_LANG]?.[slug] || Object.values(byLang).find((m) => m[slug])?.[slug]
+      return source ? { ...source, fallback: true } : null
+    })
+    .filter(Boolean)
+    .sort((a, b) => (a.date === b.date ? a.slug.localeCompare(b.slug) : a.date < b.date ? 1 : -1))
+  cache[lang] = list
+  return list
+}
+
+export function getTags(lang) {
+  const locale = lang === 'hr' ? 'hr' : 'en'
+  return [...new Set(getArticles(lang).flatMap((a) => a.tags))].sort((a, b) =>
+    a.localeCompare(b, locale),
+  )
+}
+
+export function getArticle(slug, lang) {
+  return getArticles(lang).find((a) => a.slug === slug)
+}
+
+export function formatDate(iso, lang) {
   if (!iso) return ''
   const d = new Date(iso + 'T00:00:00')
   if (Number.isNaN(d.getTime())) return iso
-  return d.toLocaleDateString('hr-HR', { day: 'numeric', month: 'long', year: 'numeric' })
+  return d.toLocaleDateString(lang === 'en' ? 'en-GB' : 'hr-HR', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
 }

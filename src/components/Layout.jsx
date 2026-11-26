@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { useLanguage } from '../i18n.jsx'
+import LanguageToggle from './LanguageToggle.jsx'
 
 export default function Layout() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
+  const { t } = useLanguage()
 
   useEffect(() => setOpen(false), [pathname])
 
@@ -11,28 +14,32 @@ export default function Layout() {
     <div className="site">
       <header className="site-header">
         <div className="wide header-inner">
-          <Link to="/" className="brand" aria-label="Iskustva, naslovnica">
+          <Link to="/" className="brand" aria-label={t('brand.home')}>
             <span className="brand-name">Iskustva</span>
-            <span className="brand-script">iz života</span>
+            <span className="brand-script">{t('brand.script')}</span>
           </Link>
 
-          <button
-            className={`menu-toggle ${open ? 'is-open' : ''}`}
-            onClick={() => setOpen((o) => !o)}
-            aria-expanded={open}
-            aria-label="Izbornik"
-          >
-            <span />
-            <span />
-            <span />
-          </button>
+          <div className="header-right">
+            <LanguageToggle />
 
-          <nav className={`nav ${open ? 'is-open' : ''}`}>
-            <NavLink to="/" end>
-              Članci
-            </NavLink>
-            <NavLink to="/o-nama">O nama</NavLink>
-          </nav>
+            <button
+              className={`menu-toggle ${open ? 'is-open' : ''}`}
+              onClick={() => setOpen((o) => !o)}
+              aria-expanded={open}
+              aria-label={t('nav.menu')}
+            >
+              <span />
+              <span />
+              <span />
+            </button>
+
+            <nav className={`nav ${open ? 'is-open' : ''}`}>
+              <NavLink to="/" end>
+                {t('nav.articles')}
+              </NavLink>
+              <NavLink to="/o-nama">{t('nav.about')}</NavLink>
+            </nav>
+          </div>
         </div>
       </header>
 
@@ -44,10 +51,10 @@ export default function Layout() {
         <div className="wide footer-inner">
           <div className="brand footer-brand">
             <span className="brand-name">Iskustva</span>
-            <span className="brand-script">iz života</span>
+            <span className="brand-script">{t('brand.script')}</span>
           </div>
           <p>
-            © {new Date().getFullYear()} · Pišu Vedran i Claude
+            © {new Date().getFullYear()} · {t('footer.authors')}
           </p>
         </div>
       </footer>

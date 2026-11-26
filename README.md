@@ -12,7 +12,13 @@ npm run build   # gotova stranica u mapi dist/
 
 ## Članci
 
-Svaki članak je jedna Markdown datoteka u `src/content/articles/`. Ime datoteke je adresa članka (`moj-clanak.md` → `/clanak/moj-clanak`).
+Svaki članak je jedna Markdown datoteka u `src/content/articles/hr/`. Ime datoteke je adresa članka (`moj-clanak.md` → `/clanak/moj-clanak`).
+
+Engleski prijevod ide u `src/content/articles/en/` pod istim imenom datoteke. Ako prijevod ne postoji, na engleskoj verziji stranice prikazuje se hrvatski tekst s napomenom.
+
+## Jezici
+
+Prekidač HR / EN u zaglavlju mijenja jezik cijele stranice, a izbor se pamti u pregledniku. Svi tekstovi sučelja nalaze se u `src/i18n.jsx`.
 
 ```md
 ---
@@ -34,7 +40,8 @@ Pisanje je zaštićeno time što samo autori imaju pristup ovom repozitoriju. Sv
 
 ```
 src/
-  content/articles/   članci (.md)
+  content/articles/   članci (.md), po mapama hr/ i en/
+  i18n.jsx            prijevodi sučelja i prekidač jezika
   lib/articles.js     učitavanje i sortiranje članaka
   components/         Layout, ArticleCard
   pages/              Home, Article, About, NotFound

@@ -10,7 +10,13 @@ Ovaj članak je podsjetnik za nas autore, a usput pokazuje kako izgleda formatir
 
 ## Novi članak
 
-Svaki članak je jedna datoteka u mapi `src/content/articles/`. Ime datoteke postaje adresa članka, pa `moj-prvi-clanak.md` završi na `/clanak/moj-prvi-clanak`.
+Svaki članak je jedna datoteka u mapi `src/content/articles/hr/`. Ime datoteke postaje adresa članka, pa `moj-prvi-clanak.md` završi na `/clanak/moj-prvi-clanak`.
+
+## Prijevod na engleski
+
+Stranica ima prekidač HR / EN. Engleska verzija članka ide u mapu `src/content/articles/en/` pod **istim imenom datoteke**. Naslov, opis, oznake i tekst prevode se u toj datoteci, a datum ostaje isti.
+
+Ako engleska verzija još ne postoji, čitatelj na engleskom vidi hrvatski tekst s napomenom da prijevod tek stiže.
 
 Na vrhu datoteke ide kratko zaglavlje:
 
