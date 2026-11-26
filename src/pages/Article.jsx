@@ -23,58 +23,63 @@ export default function Article() {
   const older = articles[index + 1]
 
   return (
-    <article className="article">
-      <Link to="/" className="back">
-        ← Svi članci
-      </Link>
-
-      <header className="article-header">
-        <h1>{article.title}</h1>
-        <div className="meta">
-          <span>{article.author}</span>
-          <span aria-hidden="true">·</span>
-          <time dateTime={article.date}>{formatDate(article.date)}</time>
-          <span aria-hidden="true">·</span>
-          <span>{article.minutes} min čitanja</span>
-          {article.draft && <span className="badge-draft">skica</span>}
+    <article>
+      <header className="article-hero dark">
+        <div className="narrow">
+          <Link to="/" className="back">
+            ← Svi članci
+          </Link>
+          <p className="eyebrow">{formatDate(article.date)}</p>
+          <h1 className="display article-title">{article.title}</h1>
+          <div className="meta">
+            <span>{article.author}</span>
+            <span className="dot" aria-hidden="true" />
+            <span>{article.minutes} min čitanja</span>
+            {article.updated && (
+              <>
+                <span className="dot" aria-hidden="true" />
+                <span>Ažurirano {formatDate(article.updated)}</span>
+              </>
+            )}
+            {article.draft && <span className="badge-draft">skica</span>}
+          </div>
         </div>
-        {article.updated && (
-          <p className="updated">Ažurirano {formatDate(article.updated)}</p>
-        )}
       </header>
 
-      <div className="prose">
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>{article.body}</ReactMarkdown>
-      </div>
+      <div className="section">
+        <div className="narrow">
+          <div className="prose">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>{article.body}</ReactMarkdown>
+          </div>
 
-      {article.tags.length > 0 && (
-        <ul className="tags article-tags">
-          {article.tags.map((t) => (
-            <li key={t}>
-              <Link to={`/?oznaka=${encodeURIComponent(t)}`} className="tag">
-                #{t}
+          {article.tags.length > 0 && (
+            <div className="tag-filter article-tags">
+              {article.tags.map((t) => (
+                <Link key={t} to={`/?oznaka=${encodeURIComponent(t)}#clanci`} className="tag">
+                  {t}
+                </Link>
+              ))}
+            </div>
+          )}
+
+          <nav className="pager">
+            {older ? (
+              <Link to={`/clanak/${older.slug}`} className="pager-link">
+                <small>← Stariji</small>
+                <span>{older.title}</span>
               </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <nav className="pager">
-        {older ? (
-          <Link to={`/clanak/${older.slug}`} className="pager-link">
-            <small>Stariji</small>
-            <span>{older.title}</span>
-          </Link>
-        ) : (
-          <span />
-        )}
-        {newer && (
-          <Link to={`/clanak/${newer.slug}`} className="pager-link next">
-            <small>Noviji</small>
-            <span>{newer.title}</span>
-          </Link>
-        )}
-      </nav>
+            ) : (
+              <span />
+            )}
+            {newer && (
+              <Link to={`/clanak/${newer.slug}`} className="pager-link next">
+                <small>Noviji →</small>
+                <span>{newer.title}</span>
+              </Link>
+            )}
+          </nav>
+        </div>
+      </div>
     </article>
   )
 }

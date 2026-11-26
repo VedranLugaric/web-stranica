@@ -23,47 +23,73 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
-        <h1>Iskustva iz prve ruke</h1>
-        <p>
-          Mjesto gdje dijelimo ono što smo naučili, isprobali i proživjeli. Bez
-          reklama i bez buke, samo članci koje vrijedi pročitati.
-        </p>
-      </section>
-
-      <section className="toolbar">
-        <input
-          type="search"
-          className="search"
-          placeholder="Pretraži članke…"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          aria-label="Pretraži članke"
-        />
-        {allTags.length > 0 && (
-          <div className="tag-filter">
-            <Link to="/" className={`tag ${!activeTag ? 'active' : ''}`}>
-              sve
+      <section className="hero dark">
+        <div className="wide hero-inner">
+          <p className="eyebrow">Članci i zapisi</p>
+          <h1 className="display">
+            Iskustva iz prve <span className="script">ruke</span>,
+            <br />
+            zapisana <span className="script">bez</span> uljepšavanja.
+          </h1>
+          <p className="lead">
+            Mjesto gdje dijelimo ono što smo naučili, isprobali i proživjeli. Bez
+            reklama i bez buke, samo članci koje vrijedi pročitati.
+          </p>
+          <div className="actions">
+            <a href="#clanci" className="btn">
+              Čitaj članke
+            </a>
+            <Link to="/o-nama" className="btn btn-line">
+              O nama
             </Link>
-            {allTags.map((t) => (
-              <Link
-                key={t}
-                to={`/?oznaka=${encodeURIComponent(t)}`}
-                className={`tag ${activeTag === t ? 'active' : ''}`}
-              >
-                #{t}
-              </Link>
-            ))}
           </div>
-        )}
+        </div>
       </section>
 
-      <section className="list">
-        {visible.length > 0 ? (
-          visible.map((a) => <ArticleCard key={a.slug} article={a} />)
-        ) : (
-          <p className="empty">Nema članaka koji odgovaraju pretrazi.</p>
-        )}
+      <section className="section" id="clanci">
+        <div className="wide">
+          <div className="section-head">
+            <div>
+              <p className="eyebrow">Svi članci</p>
+              <h2 className="heading">
+                Što smo <span className="script">naučili</span> do sada
+              </h2>
+            </div>
+            <input
+              type="search"
+              className="search"
+              placeholder="Pretraži članke"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              aria-label="Pretraži članke"
+            />
+          </div>
+
+          {allTags.length > 0 && (
+            <div className="tag-filter">
+              <Link to="/#clanci" className={`tag ${!activeTag ? 'active' : ''}`}>
+                Sve
+              </Link>
+              {allTags.map((t) => (
+                <Link
+                  key={t}
+                  to={`/?oznaka=${encodeURIComponent(t)}#clanci`}
+                  className={`tag ${activeTag === t ? 'active' : ''}`}
+                >
+                  {t}
+                </Link>
+              ))}
+            </div>
+          )}
+
+          <div className="rows">
+            {visible.length > 0 ? (
+              visible.map((a, i) => <ArticleCard key={a.slug} article={a} number={i + 1} />)
+            ) : (
+              <p className="empty">Nema članaka koji odgovaraju pretrazi.</p>
+            )}
+          </div>
+        </div>
       </section>
     </>
   )
