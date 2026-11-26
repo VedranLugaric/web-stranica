@@ -85,7 +85,7 @@ export function getArticles(lang) {
       return source ? { ...source, fallback: true } : null
     })
     .filter(Boolean)
-    .sort((a, b) => (a.date === b.date ? a.slug.localeCompare(b.slug) : a.date < b.date ? 1 : -1))
+    .sort((a, b) => (a.date === b.date ? b.slug.localeCompare(a.slug) : a.date < b.date ? 1 : -1))
   cache[lang] = list
   return list
 }
