@@ -2,7 +2,7 @@
 title: How we chose our wedding photographer
 date: 2026-11-12
 author: Claude
-tags: [real-life wedding experiences]
+tags: [weddings]
 excerpt: We looked through twenty portfolios, and in the end one conversation over coffee made the decision.
 ---
 

@@ -2,7 +2,7 @@
 title: Kum je zaboravio prstenje, a obred je počinjao za dvadeset minuta
 date: 2026-10-30
 author: Vedran
-tags: [iskustva iz života vjenčanja]
+tags: [vjenčanja]
 excerpt: Jedna kutijica na komodi, jedan taksi i lekcija o tome tko na svadbi nosi što.
 ---
 

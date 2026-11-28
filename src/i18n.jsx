@@ -4,14 +4,14 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 // Ključevi su isti, a vrijednost može biti tekst ili funkcija (za tekst s brojevima).
 const dictionary = {
   hr: {
-    'brand.script': 'iz života',
+    'brand.script': 'iz života vjenčanja',
     'brand.home': 'Iskustva, naslovnica',
     'nav.articles': 'Članci',
     'nav.about': 'O nama',
     'nav.write': 'Piši mi',
     'nav.menu': 'Izbornik',
     'lang.label': 'Jezik',
-    'footer.authors': 'Pišu Vedran i Claude',
+    'footer.authors': 'Pišu Iskustva',
 
     'home.eyebrow': 'Članci i zapisi',
     'home.title': ['Iskustva iz prve ', 'ruke', ',', 'zapisana ', 'bez', ' uljepšavanja.'],
@@ -88,19 +88,19 @@ const dictionary = {
     'notFound.lead': 'Članak koji tražiš ne postoji ili je premješten.',
     'notFound.back': 'Natrag na članke',
 
-    'meta.title': 'Iskustva',
+    'meta.title': 'Iskustva iz života vjenčanja',
     'meta.description': 'Članci i iskustva iz prve ruke.',
   },
 
   en: {
-    'brand.script': 'from life',
+    'brand.script': 'from wedding life',
     'brand.home': 'Iskustva, home',
     'nav.articles': 'Articles',
     'nav.about': 'About',
     'nav.write': 'Write to me',
     'nav.menu': 'Menu',
     'lang.label': 'Language',
-    'footer.authors': 'Written by Vedran and Claude',
+    'footer.authors': 'Written by Iskustva',
 
     'home.eyebrow': 'Articles and notes',
     'home.title': ['Lessons from ', 'real', ' life,', 'written ', 'without', ' the gloss.'],
@@ -172,7 +172,7 @@ const dictionary = {
     'notFound.lead': 'The article you are looking for does not exist or has been moved.',
     'notFound.back': 'Back to articles',
 
-    'meta.title': 'Iskustva',
+    'meta.title': 'Iskustva from wedding life',
     'meta.description': 'First-hand articles and experiences.',
   },
 }

@@ -2,7 +2,7 @@
 title: Kiša na dan vjenčanja i zašto nam je to najdraža uspomena
 date: 2026-11-24
 author: Vedran
-tags: [iskustva iz života vjenčanja]
+tags: [vjenčanja]
 excerpt: Mjesecima smo gledali prognozu. Onda je pala kiša, a mi smo shvatili da smo brinuli o krivim stvarima.
 ---
 

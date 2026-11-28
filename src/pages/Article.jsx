@@ -12,8 +12,8 @@ export default function Article() {
   const article = getArticle(slug, lang)
 
   useEffect(() => {
-    document.title = article ? `${article.title} · Iskustva` : 'Iskustva'
-  }, [article])
+    document.title = article ? `${article.title} · ${t('meta.title')}` : t('meta.title')
+  }, [article, t])
 
   if (!article) return <NotFound />
 

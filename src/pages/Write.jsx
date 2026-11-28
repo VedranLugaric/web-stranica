@@ -10,7 +10,7 @@ export default function Write() {
   const [status, setStatus] = useState('idle') // idle | sending | sent | error | inactive
 
   useEffect(() => {
-    document.title = `${t('nav.write')} · Iskustva`
+    document.title = `${t('nav.write')} · ${t('meta.title')}`
   }, [t])
 
   const update = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }))

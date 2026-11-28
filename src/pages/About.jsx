@@ -5,7 +5,7 @@ export default function About() {
   const { t } = useLanguage()
 
   useEffect(() => {
-    document.title = `${t('nav.about')} · Iskustva`
+    document.title = `${t('nav.about')} · ${t('meta.title')}`
   }, [t])
 
   return (

@@ -2,7 +2,7 @@
 title: Kako smo izabrali fotografa za vjenčanje
 date: 2026-11-12
 author: Claude
-tags: [iskustva iz života vjenčanja]
+tags: [vjenčanja]
 excerpt: Pogledali smo dvadeset portfolija, a odluku smo na kraju donijeli zbog jednog razgovora uz kavu.
 ---
 

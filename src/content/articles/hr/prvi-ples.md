@@ -2,7 +2,7 @@
 title: Prvi ples koji smo vježbali tri mjeseca
 date: 2026-11-22
 author: Vedran
-tags: [iskustva iz života vjenčanja]
+tags: [vjenčanja]
 excerpt: Dvanaest satova plesa, jedna koreografija i trideset sekundi u kojima smo sve zaboravili.
 ---
 

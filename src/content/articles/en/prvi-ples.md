@@ -2,7 +2,7 @@
 title: The first dance we practised for three months
 date: 2026-11-22
 author: Vedran
-tags: [real-life wedding experiences]
+tags: [weddings]
 excerpt: Twelve dance lessons, one routine and thirty seconds in which we forgot all of it.
 ---
 

@@ -2,7 +2,7 @@
 title: Our wedding budget, where we saved and where we didn't
 date: 2026-11-08
 author: Vedran
-tags: [real-life wedding experiences]
+tags: [weddings]
 excerpt: A spreadsheet with forty items, three arguments and a list of what is, and isn't, worth saving on.
 ---
 

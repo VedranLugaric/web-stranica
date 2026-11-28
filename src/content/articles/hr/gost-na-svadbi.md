@@ -2,7 +2,7 @@
 title: Gost na svadbi, do's and don'ts
 date: 2026-11-15
 author: Vedran
-tags: [do's and don'ts, iskustva iz života vjenčanja]
+tags: [do's and don'ts, vjenčanja]
 excerpt: Kako biti gost kojeg mladenci pamte po dobrom, a ne po zdravici od dvadeset minuta.
 ---
 

@@ -2,7 +2,7 @@
 title: Wedding guest, the do's and don'ts
 date: 2026-11-15
 author: Vedran
-tags: [do's and don'ts, real-life wedding experiences]
+tags: [do's and don'ts, weddings]
 excerpt: How to be the guest the couple remembers fondly, and not for a twenty-minute toast.
 ---
 

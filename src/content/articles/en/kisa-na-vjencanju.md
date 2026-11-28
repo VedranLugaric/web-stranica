@@ -2,7 +2,7 @@
 title: Rain on our wedding day, and why it is our favourite memory
 date: 2026-11-24
 author: Vedran
-tags: [real-life wedding experiences]
+tags: [weddings]
 excerpt: We watched the forecast for months. Then it rained, and we realised we had been worrying about the wrong things.
 ---
 

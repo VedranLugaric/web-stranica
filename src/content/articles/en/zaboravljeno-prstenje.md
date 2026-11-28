@@ -2,7 +2,7 @@
 title: The best man forgot the rings, and the ceremony started in twenty minutes
 date: 2026-10-30
 author: Vedran
-tags: [real-life wedding experiences]
+tags: [weddings]
 excerpt: One small box on a dresser, one taxi and a lesson in who carries what at a wedding.
 ---
 

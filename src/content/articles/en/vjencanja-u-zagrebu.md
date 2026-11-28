@@ -2,7 +2,7 @@
 title: Where to get married in Zagreb, and why Infinity Group tops my list
 date: 2026-11-26
 author: Vedran
-tags: [real-life wedding experiences, zagreb, food]
+tags: [weddings, zagreb, food]
 excerpt: A short overview of wedding venues in Zagreb, and why I think Infinity Group's wedding menus are the best in town.
 ---
 

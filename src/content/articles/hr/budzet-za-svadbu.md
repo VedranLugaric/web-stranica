@@ -2,7 +2,7 @@
 title: Budžet za svadbu, gdje smo uštedjeli, a gdje nismo
 date: 2026-11-08
 author: Vedran
-tags: [iskustva iz života vjenčanja]
+tags: [vjenčanja]
 excerpt: Tablica s četrdeset stavki, tri svađe i popis stvari na kojima se isplati, i ne isplati, štedjeti.
 ---
 
