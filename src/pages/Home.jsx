@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { getCategories } from '../lib/articles.js'
+import { getArticles, getCategories } from '../lib/articles.js'
 import { ScriptTitle, useLanguage } from '../i18n.jsx'
 import CategoryCarousel from '../components/CategoryCarousel.jsx'
 
@@ -24,8 +24,15 @@ export default function Home() {
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
+    // Bez odabira ("Sve") priča je samo u svojoj prvoj (primarnoj) kategoriji.
+    // Kad su kategorije odabrane, priča se prikazuje u svakoj odabranoj kojoj pripada.
+    const all = getArticles(lang)
     return categories
       .filter((c) => selected.length === 0 || selected.includes(c.tag))
+      .map((c) => ({
+        ...c,
+        articles: selected.length === 0 ? c.articles : all.filter((a) => a.tags.includes(c.tag)),
+      }))
       .map((c) => ({
         ...c,
         articles: q
@@ -38,7 +45,7 @@ export default function Home() {
           : c.articles,
       }))
       .filter((c) => c.articles.length > 0)
-  }, [categories, selected.join('|'), query])
+  }, [lang, categories, selected.join('|'), query])
 
   return (
     <>

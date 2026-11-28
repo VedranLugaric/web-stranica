@@ -102,6 +102,29 @@ export default function CategoryCarousel({ articles, reverse }) {
     }
   }, [moving, reverse, articles])
 
+  // Beskonačno povlačenje prstom: kad red dođe do kraja, tiho skoči na istu
+  // poziciju u kopiji kartica, pa nakon zadnje priče opet dolazi prva.
+  useEffect(() => {
+    if (!moving) return undefined
+    const el = viewportRef.current
+    const onScroll = () => {
+      const w = setRef.current.offsetWidth
+      if (el.scrollLeft < 1) el.scrollLeft += w
+      else if (el.scrollLeft >= w) el.scrollLeft -= w
+    }
+    // Prije dodira odmakni se od lijevog ruba, da i povlačenje udesno nema kraja.
+    const onTouchStart = () => {
+      const w = setRef.current.offsetWidth
+      if (el.scrollLeft < el.clientWidth) el.scrollLeft += w
+    }
+    el.addEventListener('scroll', onScroll, { passive: true })
+    el.addEventListener('touchstart', onTouchStart, { passive: true })
+    return () => {
+      el.removeEventListener('scroll', onScroll)
+      el.removeEventListener('touchstart', onTouchStart)
+    }
+  }, [moving])
+
   // Povlačenje mišem: drži lijevu tipku i pomakni lijevo ili desno.
   useEffect(() => {
     if (!overflow) return undefined
