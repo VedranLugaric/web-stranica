@@ -979,3 +979,28 @@ button.tag {
 .carousel.is-dragging .story-card {
   pointer-events: none;
 }
+
+/* Sve kartice priča iste veličine na cijeloj stranici; predugi tekst se skrati s "…" */
+.story-card {
+  height: 300px;
+  overflow: hidden;
+}
+.story-title,
+.story-excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.story-title {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+.story-excerpt {
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+@media (min-width: 721px) {
+  .story-card {
+    height: 320px;
+  }
+}
