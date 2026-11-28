@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { getArticles, getArticle, formatDate } from '../lib/articles.js'
+import { getArticles, getArticle, getCategories, formatDate } from '../lib/articles.js'
 import { useLanguage } from '../i18n.jsx'
 import NotFound from './NotFound.jsx'
 
@@ -18,6 +18,7 @@ export default function Article() {
   if (!article) return <NotFound />
 
   const articles = getArticles(lang)
+  const categoryTags = getCategories(lang).map((c) => c.tag)
   const index = articles.indexOf(article)
   const newer = articles[index - 1]
   const older = articles[index + 1]
@@ -60,11 +61,18 @@ export default function Article() {
 
           {article.tags.length > 0 && (
             <div className="tag-filter article-tags">
-              {article.tags.map((tag) => (
-                <Link key={tag} to={`/?oznaka=${encodeURIComponent(tag)}#clanci`} className="tag">
-                  {tag}
-                </Link>
-              ))}
+              {article.tags.map((tag) =>
+                // Link samo za oznake koje su nečija primarna kategorija.
+                categoryTags.includes(tag) ? (
+                  <Link key={tag} to={`/?oznaka=${encodeURIComponent(tag)}#clanci`} className="tag">
+                    {tag}
+                  </Link>
+                ) : (
+                  <span key={tag} className="tag tag-plain">
+                    {tag}
+                  </span>
+                ),
+              )}
             </div>
           )}
 

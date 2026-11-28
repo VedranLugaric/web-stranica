@@ -23,6 +23,14 @@ const dictionary = {
     'home.listTitle': ['Što smo ', 'naučili', ' do sada'],
     'home.search': 'Pretraži članke',
     'home.all': 'Sve',
+    'home.filterLabel': 'Kategorije',
+    'home.uncategorized': 'Ostalo',
+    'home.count': (n) => {
+      const d = n % 10, h = n % 100
+      if (d === 1 && h !== 11) return `${n} priča`
+      if (d >= 2 && d <= 4 && (h < 12 || h > 14)) return `${n} priče`
+      return `${n} priča`
+    },
     'home.empty': 'Nema članaka koji odgovaraju pretrazi.',
 
     'article.back': '← Svi članci',
@@ -104,6 +112,9 @@ const dictionary = {
     'home.listTitle': ['What we have ', 'learned', ' so far'],
     'home.search': 'Search articles',
     'home.all': 'All',
+    'home.filterLabel': 'Categories',
+    'home.uncategorized': 'Other',
+    'home.count': (n) => (n === 1 ? '1 story' : `${n} stories`),
     'home.empty': 'No articles match your search.',
 
     'article.back': '← All articles',

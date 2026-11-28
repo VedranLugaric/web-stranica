@@ -111,3 +111,19 @@ export function formatDate(iso, lang) {
     year: 'numeric',
   })
 }
+
+// Kategorije: svaki članak pripada samo svojoj prvoj (primarnoj) oznaci.
+// Redoslijed kategorija prati najnoviji članak u njoj, pa su svježe kategorije na vrhu.
+const categoryCache = {}
+export function getCategories(lang) {
+  if (categoryCache[lang]) return categoryCache[lang]
+  const groups = new Map()
+  for (const article of getArticles(lang)) {
+    const tag = article.tags[0] || ''
+    if (!groups.has(tag)) groups.set(tag, [])
+    groups.get(tag).push(article)
+  }
+  const list = [...groups.entries()].map(([tag, articles]) => ({ tag, articles }))
+  categoryCache[lang] = list
+  return list
+}

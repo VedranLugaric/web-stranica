@@ -825,3 +825,140 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Kategorije i kartice priča (prvo za mobitel) ---------- */
+
+button.tag {
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: transparent;
+  cursor: pointer;
+}
+.tag-plain:hover {
+  border-color: var(--line);
+  color: var(--ink-soft);
+}
+
+.category {
+  margin-top: 44px;
+}
+.category-title {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 18px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.1;
+}
+.category-name {
+  display: inline-block;
+}
+.category-name::first-letter {
+  text-transform: uppercase;
+}
+.category-count {
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Na mobitelu red ide od ruba do ruba ekrana */
+.carousel {
+  margin: 0 -20px;
+  padding: 0 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+.carousel.is-overflowing {
+  padding: 0;
+}
+.carousel-track {
+  display: flex;
+  width: max-content;
+}
+.carousel-set {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  padding-right: 14px;
+}
+.carousel.is-overflowing .carousel-set:first-child {
+  padding-left: 0;
+}
+
+.story-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(78vw, 300px);
+  padding: 22px 20px 20px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.2s, background 0.2s;
+  -webkit-user-drag: none;
+}
+.story-card:hover,
+.story-card:focus-visible {
+  border-color: var(--ink);
+  background: var(--cream-deep);
+}
+.story-date {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.story-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.15;
+}
+.story-excerpt {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.story-meta {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 11px;
+}
+
+@media (min-width: 721px) {
+  .category {
+    margin-top: 56px;
+  }
+  .category-title {
+    font-size: 36px;
+  }
+  .carousel {
+    margin: 0;
+    padding: 0;
+  }
+  .carousel-set {
+    gap: 20px;
+    padding-right: 20px;
+  }
+  .story-card {
+    width: 320px;
+    padding: 26px 24px 22px;
+  }
+  .story-title {
+    font-size: 27px;
+  }
+}
