@@ -2,7 +2,7 @@
 title: Gdje se vjenčati u Zagrebu i zašto mi je Infinity Group na vrhu popisa
 date: 2026-11-26
 author: Vedran
-tags: [vjenčanja, zagreb, hrana]
+tags: [iskustva iz života vjenčanja, zagreb, hrana]
 excerpt: Kratki pregled vjenčanih prostora u Zagrebu i razlog zašto su svadbeni meniji Infinity Groupa po mom mišljenju najbolji u gradu.
 ---
 
