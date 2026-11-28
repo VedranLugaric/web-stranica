@@ -3,6 +3,7 @@ import StoryCard from './StoryCard.jsx'
 
 const SPEED = 28 // piksela u sekundi, namjerno sporo
 const RESUME_AFTER = 2500 // ms nakon dodira ili prelaska mišem
+const SIDE = 2 // kopija kartica sa svake strane prave
 
 // Red priča jedne kategorije. Ako sve kartice ne stanu na ekran, red se polako
 // sam vrti (smjer ovisi o `reverse`), a korisnik ga i dalje može povući prstom.
@@ -39,30 +40,33 @@ export default function CategoryCarousel({ articles, reverse }) {
 
   const moving = overflow && !reducedMotion
 
-  // Automatsko vrtenje: pomičemo scrollLeft i "zamatamo" preko kopije kartica.
+  // Kopije kartica: prava je u sredini, s po dvije kopije sa svake strane, pa
+  // zamah prstom ima dovoljno mjesta i nikad ne udari u rub.
+  const w = () => setRef.current.offsetWidth
+  const mid = () => SIDE * w()
+  const wrap = (p) => {
+    const width = w()
+    return mid() + ((((p - mid()) % width) + width) % width)
+  }
+
+  // Automatsko vrtenje: položaj se računa iz proteklog vremena, pa brzina ne ovisi
+  // o broju sličica u sekundi. Uvijek ostaje unutar srednje kopije.
   useEffect(() => {
     if (!moving) return undefined
     const el = viewportRef.current
-    const setWidth = () => setRef.current.offsetWidth
     const dir = reverse ? -1 : 1
-    // Položaj se računa iz proteklog vremena, pa brzina ne ovisi o broju sličica u sekundi.
-    let base = reverse ? setWidth() : 0
+    let base = wrap(reverse ? mid() + w() - 1 : mid())
     let start = performance.now()
     let paused = false
+    let touching = false
     let resumeTimer = null
+    let idleTimer = null
     let frame
 
     el.scrollLeft = base
 
-    const wrap = (p) => {
-      const w = setWidth()
-      return ((p % w) + w) % w
-    }
     const tick = (now) => {
-      if (!paused) {
-        const pos = wrap(base + (dir * SPEED * (now - start)) / 1000)
-        el.scrollLeft = pos
-      }
+      if (!paused) el.scrollLeft = wrap(base + (dir * SPEED * (now - start)) / 1000)
       frame = requestAnimationFrame(tick)
     }
     frame = requestAnimationFrame(tick)
@@ -70,60 +74,65 @@ export default function CategoryCarousel({ articles, reverse }) {
     const pause = () => {
       paused = true
       clearTimeout(resumeTimer)
+      resumeTimer = null
     }
     const resumeLater = () => {
       clearTimeout(resumeTimer)
       resumeTimer = setTimeout(() => {
+        resumeTimer = null
         base = wrap(el.scrollLeft)
         start = performance.now()
         el.scrollLeft = base
         paused = false
       }, RESUME_AFTER)
     }
+    // Tek kad red potpuno stane (nema prsta ni klizanja), tiho ga vrati u
+    // srednju kopiju. Sadržaj je isti, pa se skok ne vidi i ne prekida klizanje.
+    const onScroll = () => {
+      if (!paused) return
+      if (resumeTimer) resumeLater() // dok još klizi, ne kreći s vrtenjem
+      clearTimeout(idleTimer)
+      idleTimer = setTimeout(() => {
+        if (touching) return
+        const pos = wrap(el.scrollLeft)
+        if (Math.abs(pos - el.scrollLeft) > 0.5) el.scrollLeft = pos
+      }, 150)
+    }
+    const onTouchStart = () => {
+      touching = true
+      pause()
+    }
+    const onTouchEnd = () => {
+      touching = false
+      onScroll()
+      resumeLater()
+    }
     const onEnter = (e) => e.pointerType === 'mouse' && pause()
     const onLeave = (e) => e.pointerType === 'mouse' && resumeLater()
 
+    el.addEventListener('scroll', onScroll, { passive: true })
     el.addEventListener('pointerenter', onEnter)
     el.addEventListener('pointerleave', onLeave)
-    el.addEventListener('touchstart', pause, { passive: true })
-    el.addEventListener('touchend', resumeLater, { passive: true })
+    el.addEventListener('touchstart', onTouchStart, { passive: true })
+    el.addEventListener('touchend', onTouchEnd, { passive: true })
+    el.addEventListener('touchcancel', onTouchEnd, { passive: true })
     el.addEventListener('focusin', pause)
     el.addEventListener('focusout', resumeLater)
 
     return () => {
       cancelAnimationFrame(frame)
       clearTimeout(resumeTimer)
+      clearTimeout(idleTimer)
+      el.removeEventListener('scroll', onScroll)
       el.removeEventListener('pointerenter', onEnter)
       el.removeEventListener('pointerleave', onLeave)
-      el.removeEventListener('touchstart', pause)
-      el.removeEventListener('touchend', resumeLater)
+      el.removeEventListener('touchstart', onTouchStart)
+      el.removeEventListener('touchend', onTouchEnd)
+      el.removeEventListener('touchcancel', onTouchEnd)
       el.removeEventListener('focusin', pause)
       el.removeEventListener('focusout', resumeLater)
     }
   }, [moving, reverse, articles])
-
-  // Beskonačno povlačenje prstom: kad red dođe do kraja, tiho skoči na istu
-  // poziciju u kopiji kartica, pa nakon zadnje priče opet dolazi prva.
-  useEffect(() => {
-    if (!moving) return undefined
-    const el = viewportRef.current
-    const onScroll = () => {
-      const w = setRef.current.offsetWidth
-      if (el.scrollLeft < 1) el.scrollLeft += w
-      else if (el.scrollLeft >= w) el.scrollLeft -= w
-    }
-    // Prije dodira odmakni se od lijevog ruba, da i povlačenje udesno nema kraja.
-    const onTouchStart = () => {
-      const w = setRef.current.offsetWidth
-      if (el.scrollLeft < el.clientWidth) el.scrollLeft += w
-    }
-    el.addEventListener('scroll', onScroll, { passive: true })
-    el.addEventListener('touchstart', onTouchStart, { passive: true })
-    return () => {
-      el.removeEventListener('scroll', onScroll)
-      el.removeEventListener('touchstart', onTouchStart)
-    }
-  }, [moving])
 
   // Povlačenje mišem: drži lijevu tipku i pomakni lijevo ili desno.
   useEffect(() => {
@@ -151,15 +160,10 @@ export default function CategoryCarousel({ articles, reverse }) {
       }
       let target = startScroll - dx
       if (moving) {
-        // Beskonačan red: kad prijeđeš kraj, nastavi s kopijom kartica.
-        const w = setRef.current.offsetWidth
-        if (target < 0) {
-          target += w
-          startScroll += w
-        } else if (target >= w) {
-          target -= w
-          startScroll -= w
-        }
+        // Beskonačan red: drži se srednje kopije, sadržaj je isti pa se skok ne vidi.
+        const wrapped = wrap(target)
+        startScroll += wrapped - target
+        target = wrapped
       }
       el.scrollLeft = target
     }
@@ -189,21 +193,25 @@ export default function CategoryCarousel({ articles, reverse }) {
     }
   }, [overflow, moving])
 
+  const copies = (side) =>
+    Array.from({ length: SIDE }, (_, i) => (
+      <div className="carousel-set" aria-hidden="true" key={side + i}>
+        {articles.map((a) => (
+          <StoryCard key={a.slug} article={a} hidden />
+        ))}
+      </div>
+    ))
+
   return (
     <div className={`carousel ${overflow ? 'is-overflowing' : ''}`} ref={viewportRef}>
       <div className="carousel-track">
+        {moving && copies('l')}
         <div className="carousel-set" ref={setRef}>
           {articles.map((a) => (
             <StoryCard key={a.slug} article={a} />
           ))}
         </div>
-        {moving && (
-          <div className="carousel-set" aria-hidden="true">
-            {articles.map((a) => (
-              <StoryCard key={a.slug} article={a} hidden />
-            ))}
-          </div>
-        )}
+        {moving && copies('r')}
       </div>
     </div>
   )
