@@ -102,6 +102,70 @@ export default function CategoryCarousel({ articles, reverse }) {
     }
   }, [moving, reverse, articles])
 
+  // Povlačenje mišem: drži lijevu tipku i pomakni lijevo ili desno.
+  useEffect(() => {
+    if (!overflow) return undefined
+    const el = viewportRef.current
+    let dragging = false
+    let startX = 0
+    let startScroll = 0
+    let dragged = false
+
+    const onDown = (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return
+      dragging = true
+      dragged = false
+      startX = e.clientX
+      startScroll = el.scrollLeft
+      e.preventDefault() // bez označavanja teksta i povlačenja linkova
+    }
+    const onMove = (e) => {
+      if (!dragging) return
+      const dx = e.clientX - startX
+      if (Math.abs(dx) > 4) {
+        if (!dragged) el.classList.add('is-dragging')
+        dragged = true
+      }
+      let target = startScroll - dx
+      if (moving) {
+        // Beskonačan red: kad prijeđeš kraj, nastavi s kopijom kartica.
+        const w = setRef.current.offsetWidth
+        if (target < 0) {
+          target += w
+          startScroll += w
+        } else if (target >= w) {
+          target -= w
+          startScroll -= w
+        }
+      }
+      el.scrollLeft = target
+    }
+    const onUp = () => {
+      if (!dragging) return
+      dragging = false
+      el.classList.remove('is-dragging')
+    }
+    // Nakon povlačenja klik ne smije otvoriti članak.
+    const onClick = (e) => {
+      if (dragged) {
+        e.preventDefault()
+        e.stopPropagation()
+        dragged = false
+      }
+    }
+
+    el.addEventListener('pointerdown', onDown)
+    window.addEventListener('pointermove', onMove)
+    window.addEventListener('pointerup', onUp)
+    el.addEventListener('click', onClick, true)
+    return () => {
+      el.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+      el.removeEventListener('click', onClick, true)
+    }
+  }, [overflow, moving])
+
   return (
     <div className={`carousel ${overflow ? 'is-overflowing' : ''}`} ref={viewportRef}>
       <div className="carousel-track">

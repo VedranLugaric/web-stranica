@@ -962,3 +962,20 @@ button.tag {
     font-size: 27px;
   }
 }
+
+/* Povlačenje reda mišem */
+@media (hover: hover) {
+  .carousel.is-overflowing {
+    cursor: grab;
+  }
+  .carousel.is-overflowing .story-card {
+    cursor: inherit;
+  }
+}
+.carousel.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+.carousel.is-dragging .story-card {
+  pointer-events: none;
+}
