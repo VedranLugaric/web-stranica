@@ -38,6 +38,7 @@ export default function Layout() {
                 {t('nav.articles')}
               </NavLink>
               <NavLink to="/o-nama">{t('nav.about')}</NavLink>
+              <NavLink to="/pisi-mi">{t('nav.write')}</NavLink>
             </nav>
           </div>
         </div>

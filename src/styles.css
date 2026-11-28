@@ -737,3 +737,91 @@ a {
     text-align: left;
   }
 }
+
+/* ---------- Forma "Piši mi" ---------- */
+
+.story-form {
+  display: grid;
+  gap: 28px;
+  max-width: 760px;
+  margin-top: 12px;
+}
+.field {
+  display: grid;
+  gap: 8px;
+}
+.field > span {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 10px 2px;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  outline: none;
+  resize: vertical;
+}
+.field textarea {
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+  line-height: 1.6;
+}
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--ink);
+  box-shadow: 0 1px 0 var(--ink);
+}
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--muted);
+}
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.botcheck {
+  display: none;
+}
+.form-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.form-note {
+  margin: 0;
+  max-width: 440px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.btn-solid {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn-solid:hover {
+  background: transparent;
+  color: var(--ink);
+}
+.btn-solid:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+@media (max-width: 720px) {
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+}
